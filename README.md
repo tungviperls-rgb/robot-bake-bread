@@ -2,29 +2,32 @@
 [![rank](https://make.fun/badge/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/tungviperls-rgb/robot-bake-bread/rank.svg)](https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef)
 [![reward](https://make.fun/badge/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/tungviperls-rgb/robot-bake-bread/reward.svg)](https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef)
 
-# A Friendly Robot Trying to Bake Bread (v2)
+# King of the Loaf — Robot Bake Bread v3
 
-A small flour-dusted mint kitchen robot triumphantly hoists a giant
-lopsided sourdough loaf overhead on a comically too-small silver tray,
-one foot kicked back in a waiter's flourish, eyes wide and looking up
-at its creation. The joke: the loaf — not the robot — wears the chef
-hat, as if the bread is the real chef. Golden sparkles, flour puffs,
-and a warm detail-rich kitchen (arched window, jar shelves, glowing
-oven, egg bowl, flour sack) frame the trophy moment. No text anywhere
-in the image.
+Entry for the make.fun bounty "One Image: A Friendly Robot Trying to Bake
+Bread": https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef
 
-Bounty: https://make.fun/bounty/u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef
+A small, flour-dusted mint kitchen robot has climbed on top of its giant,
+lopsided sourdough loaf and claimed it like a throne — arms raised in a
+victory V, legs dangling over the crust, chef hat tilted, flour handprints
+either side of its hips. One clear joke, no text in the image.
 
-## How to run
+## How it works
 
-Pure Python 3 standard library, no dependencies, deterministic
-(two runs are byte-identical):
+`main.py` is pure Python 3 standard library. It renders the scene
+procedurally with anti-aliased signed-distance shapes (ellipses, rounded
+rectangles, thick lines, arcs, polygons) onto an in-memory RGB buffer and
+encodes a 1024×1024 PNG with `zlib`. The render is fully deterministic: the
+same bytes come out on every run. No network access.
+
+Fourteen competing concepts were scored for character charm, comedic timing
+and visual clarity in `variants.md`; "King of the Loaf" won.
+
+## Run
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/output python3 main.py
-# writes /output/entry.png (1024x1024 PNG, well under 1 MiB)
+# writes /output/entry.png (1024×1024)
 ```
 
-`MAKEFUN_OUTPUT_DIR` defaults to `/output` and is created if missing.
-The scene is drawn procedurally on a 2x supersampled buffer and
-box-downscaled for clean anti-aliased edges.
+If `MAKEFUN_OUTPUT_DIR` is not set, it defaults to `/output`.
